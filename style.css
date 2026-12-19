@@ -95,6 +95,16 @@ body:not(.ui-hidden) #reader:is(.moving) :is(.actions,.browse){opacity:var(--not
 #letter article{min-height:13.8em;max-height:55vh;overflow:auto;font:400 clamp(18px,min(1.72vw,2.68vh),26px)/1.56 GameLetters,"Xiaolai SC",sans-serif;letter-spacing:.018em;user-select:text;font-synthesis:none;-webkit-text-stroke:.012em currentColor;text-rendering:geometricPrecision}
 #letter:has(article:not([hidden])){rotate:0deg}
 #letter article p{line-break:strict;overflow-wrap:anywhere;white-space:pre-line}
+@supports (background-clip:text) and (-webkit-text-fill-color:transparent){
+  @media (forced-colors:none){
+    #letter article :is(h2,p){
+      background-image:var(--pigment,linear-gradient(currentColor,currentColor));background-size:var(--period) var(--period);
+      background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      -webkit-text-stroke-color:color-mix(in srgb,currentColor 35%,transparent)
+    }
+    #letter article :is(h2,p)::selection{background:#d9dfb7;-webkit-text-fill-color:#364c30}
+  }
+}
 article h2{font-size:1.12em;border-bottom:1px solid #637e5240;padding-bottom:.4em;margin-bottom:.5em}
 .controls{justify-content:space-between;margin-top:14px}
 #number{font-size:23px;text-align:left}
