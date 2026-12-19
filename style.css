@@ -11,7 +11,6 @@ main,.scenery,#land,.view,.haze,#book,#rays,#dust{position:absolute;inset:0;widt
 .haze{background:radial-gradient(ellipse at 48% 46%,transparent 18%,#0c150837 66%,#070e06a3 122%),linear-gradient(0deg,#11180685,transparent 28%,transparent 76%,#11140655);transition:background-color .8s}
 #dust i{position:absolute;color:#fffee2;border-radius:100%;background:currentColor;box-shadow:0 0 8px 1px #fff8c980;animation:float 14s infinite ease-in-out}
 @keyframes float{0%,100%{opacity:0;transform:translate(0,16px)}40%{opacity:.65}70%{opacity:.25}100%{transform:translate(35px,-60px)}}
-#shadow{position:absolute;left:50%;top:50%;border-radius:3%;background:#0b1006c9;box-shadow:var(--sx,15px) 23px 34px 8px #07100570;filter:blur(10px);opacity:.83}
 #book{touch-action:none;outline:0}
 #rays{pointer-events:none;background:linear-gradient(var(--light,120deg),transparent 28%,#fffac83d 39%,transparent 44%,#ffee9a26 48%,transparent 55%);mix-blend-mode:soft-light;opacity:calc(.9 - .65*var(--opened))}
 header,footer{position:absolute;left:var(--margin);right:var(--margin);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
@@ -173,8 +172,7 @@ body{height:100dvh}
 @keyframes inspectFade{0%,75%{opacity:1}100%{opacity:0}}
 #inspectHint span:last-child{display:none}
 @media(pointer:coarse){#inspectHint span:first-child{display:none}#inspectHint span:last-child{display:inline}}
-.inspecting #shadow{visibility:hidden}
-.inspecting #book{cursor:grab;filter:drop-shadow(5px 12px 13px #08110670)}
+.inspecting #book{cursor:grab}
 .inspecting #book:active{cursor:grabbing}
 @media(max-width:760px),(max-height:580px){
  #inspect,#inspectTools{height:39px}
