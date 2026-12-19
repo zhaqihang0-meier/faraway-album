@@ -90,6 +90,8 @@ body:not(.ui-hidden) #reader:is(.moving) :is(.actions,.browse){opacity:var(--not
 #print canvas[aria-label]{position:absolute;width:119%;height:119%;top:-9.5%;left:-9.5%;pointer-events:none}
 #print canvas:not([aria-label]){box-shadow:0 1px #e7e4db,0 2px #a6a195,0 3px #eee9dc}
 #letter{width:48%;padding:3%;rotate:1.5deg;position:relative;border-radius:2px}
+#letter .stationery{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:-1}
+#letter{isolation:isolate}
 #letter article{min-height:13.8em;max-height:55vh;overflow:auto;font:400 clamp(18px,min(1.72vw,2.68vh),26px)/1.56 GameLetters,"Xiaolai SC",sans-serif;letter-spacing:.018em;user-select:text;font-synthesis:none;-webkit-text-stroke:.012em currentColor;text-rendering:geometricPrecision}
 #letter:has(article:not([hidden])){rotate:0deg}
 #letter article p{line-break:strict;overflow-wrap:anywhere;white-space:pre-line}
