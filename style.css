@@ -158,3 +158,40 @@ body{height:100dvh}
 #tracks button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 2px #303626}
 #tracks button:hover{background:#ffffff15}
 @media(max-width:370px){header .actions{gap:4px}header .circle{width:35px;height:35px}.brand img{width:30px;height:30px}small{letter-spacing:1px}}
+/* Model viewer */
+#inspect,#inspectTools{border-radius:30px;display:flex;align-items:center;height:44px}
+#inspect{gap:8px;padding:0 15px}
+#inspect[aria-pressed=true]{color:#24351d;background:#fff2bc;border-color:#fff7da}
+#inspectTools{position:absolute;left:50%;translate:-50% 0;padding:0 5px}
+#inspectTools button{height:40px;width:40px;border-radius:50%}
+#inspectTools button:hover{background:#fffae819}
+#inspectTools svg{width:23px;height:23px}
+#zoomLevel{min-width:53px;letter-spacing:1px;font-size:22px}
+#homeView{margin-left:6px;position:relative}
+#homeView:before{content:"";position:absolute;left:-4px;width:1px;height:19px;background:#fff5}
+#inspectHint{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;white-space:nowrap;font-size:15px;pointer-events:none;text-shadow:0 1px 4px #131b09,0 1px 8px #131b09;animation:inspectFade 5s forwards}
+@keyframes inspectFade{0%,75%{opacity:1}100%{opacity:0}}
+#inspectHint span:last-child{display:none}
+@media(pointer:coarse){#inspectHint span:first-child{display:none}#inspectHint span:last-child{display:inline}}
+.inspecting #shadow{visibility:hidden}
+.inspecting #book{cursor:grab;filter:drop-shadow(5px 12px 13px #08110670)}
+.inspecting #book:active{cursor:grabbing}
+@media(max-width:760px),(max-height:580px){
+ #inspect,#inspectTools{height:39px}
+ #inspect{width:39px;padding:0}
+ #inspect span{display:none}
+ #inspectTools button{width:34px;height:36px}
+ #zoomLevel{min-width:43px;font-size:19px}
+ .inspecting #selector{width:39px;padding:0}
+ .inspecting #selector :is(span,.caret){display:none}
+}
+@media(max-width:535px){
+ footer :is(#open,nav,#inspectTools){position:relative;left:auto;translate:none}
+ #open svg{display:none}
+ .inspecting #help{display:none}
+}
+@media(max-width:360px){
+ .reading footer .actions button{width:35px;height:35px}
+ .reading footer nav{padding:0 2px}
+}
+@media(prefers-reduced-motion:reduce){#inspectHint{animation:inspectFade 5s forwards!important}}
