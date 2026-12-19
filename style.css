@@ -1,0 +1,148 @@
+@font-face{font-family:"Xiaolai SC";src:url(assets/town.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:GameLetters;src:url(assets/OMORI_GAME2.ttf);unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:121%}
+@font-face{font-family:Omori;src:url(assets/OMORI_GAME.ttf)}
+:root{--margin:clamp(20px,3.2vw,54px);--gap:clamp(18px,4.5vh,48px);--opened:0;--cream:#fffae8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#37472a;color:var(--cream);font:18px "Xiaolai SC",cursive;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+main,.scenery,#land,.view,.haze,#book,#rays,#dust{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.scenery{pointer-events:none}
+.view{background-position:center 56%;background-size:cover;filter:blur(clamp(3px,.52vw,12px)) saturate(.91);transform:scale(1.05);transition:opacity .85s}
+.haze{background:radial-gradient(ellipse at 48% 46%,transparent 18%,#0c150837 66%,#070e06a3 122%),linear-gradient(0deg,#11180685,transparent 28%,transparent 76%,#11140655);transition:background-color .8s}
+#dust i{position:absolute;color:#fffee2;border-radius:100%;background:currentColor;box-shadow:0 0 8px 1px #fff8c980;animation:float 14s infinite ease-in-out}
+@keyframes float{0%,100%{opacity:0;transform:translate(0,16px)}40%{opacity:.65}70%{opacity:.25}100%{transform:translate(35px,-60px)}}
+#shadow{position:absolute;left:50%;top:50%;border-radius:3%;background:#0b1006c9;box-shadow:var(--sx,15px) 23px 34px 8px #07100570;filter:blur(10px);opacity:.83}
+#book{touch-action:none;outline:0}
+#rays{pointer-events:none;background:linear-gradient(var(--light,120deg),transparent 28%,#fffac83d 39%,transparent 44%,#ffee9a26 48%,transparent 55%);mix-blend-mode:soft-light;opacity:calc(.9 - .65*var(--opened))}
+header,footer{position:absolute;left:var(--margin);right:var(--margin);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:var(--gap)} footer{bottom:var(--gap)}
+header>*,footer>*{pointer-events:auto}
+.brand,.actions,button,nav,.controls,.keys,.browse{display:flex;align-items:center;justify-content:center}
+.brand{pointer-events:none;gap:12px;text-shadow:0 2px 9px #0c1906a8}
+.brand img{width:49px;height:49px;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px #1b270440)}
+h1,h2,p{margin:0;font-weight:normal}
+h1{font-size:28px;line-height:1.1;letter-spacing:.12em}
+small{display:block;font:15px/1.2 Omori;letter-spacing:2.6px;margin-top:4px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;transition:background .25s,transform .22s,border-color .22s;white-space:nowrap}
+button:focus-visible{outline:2px solid #ffd469;outline-offset:4px}
+button:disabled{opacity:.36;cursor:default}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:active:not(:disabled){transform:scale(.95)}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.defs{display:none}
+.actions{gap:12px}
+.circle,.glass,nav{background:#111c13a1;border:1px solid #fffde65e;backdrop-filter:blur(14px);box-shadow:0 3px 12px #17200f24,inset 0 1px #fffdeb0d;text-shadow:0 1px 3px #1c260977}
+.circle{width:44px;height:44px;border-radius:50%}
+.circle:hover:not(:disabled),.glass:hover,.glass[aria-expanded=true]{background:#263021d9;border-color:#ffdf8f;color:#ffe198}
+header,footer,#reader .actions,#reader .browse,#reader .controls{transition:opacity .24s}
+.ui-hidden :is(header,footer,#reader .actions,#reader .browse,#reader .controls){opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
+#restoreHint{pointer-events:none;position:fixed;bottom:var(--gap);left:50%;transform:translateX(-50%);font-size:16px;padding:10px 19px;border-radius:24px;white-space:nowrap;background:#111c13d9;animation:hint 2.1s both}
+@keyframes hint{0%,100%{opacity:0}12%,84%{opacity:1}}
+#selector{gap:11px;height:45px;padding:0 15px 0 17px;border-radius:30px;letter-spacing:.05em}
+#selector .caret{width:16px;height:16px;stroke-width:2;transform:rotate(0);transition:.3s}
+#selector[aria-expanded=true] .caret{transform:rotate(180deg)}
+#tray{position:absolute;bottom:60px;left:0;width:min(378px,100vw - 2 * var(--margin));padding:clamp(12px,3.6vw,18px);border:1px solid #fff7de50;border-radius:20px;background:#172115df;backdrop-filter:blur(24px);box-shadow:0 8px 40px #10180455;animation:show .23s}
+#tray h2{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.08em;margin:0 0 14px 2px}
+#tray h2:after{content:"";flex:1;height:1px;background:#fff7de38}
+#scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 10px}
+#scenes button{position:relative;flex-direction:column;gap:6px;font-size:16px;border-radius:10px}
+#scenes img{display:block;width:100%;border-radius:10px;border:2px solid transparent;aspect-ratio:1.6;object-fit:cover;transition:border-color .2s}
+#scenes button[aria-pressed=true]:before{content:"";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:#ffe994;box-shadow:0 1px 5px #14190770}
+#scenes button[aria-pressed=true]:after{content:"";position:absolute;right:10px;top:11px;width:8px;height:4px;border:solid #273820;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#scenes button[aria-pressed=true] img{border-color:#ffe994}
+#scenes button[aria-pressed=true]{color:#ffe994}
+#scenes button[aria-pressed=false]:hover img{border-color:ivory}
+#open,nav{position:absolute;left:50%;translate:-50% 0}
+#open{font-size:23px;letter-spacing:.15em;height:48px;text-shadow:0 1px 5px #0009,0 1px 14px #0007}
+#open svg{position:absolute;width:47px;height:36px;left:calc(100% + 8px);top:-7px;stroke-width:2;filter:drop-shadow(0 2px 3px #2228);transform:rotate(-9deg)}
+#open:after{content:"";height:6px;position:absolute;bottom:0;left:-2%;width:100%;border-top:2px solid;border-radius:50%;rotate:-2deg;opacity:.85}
+nav{border-radius:40px;padding:0 4px}
+nav button{width:44px;height:43px}
+nav svg{width:18px}
+output,#number{font:24px Omori;letter-spacing:2px;text-align:center;min-width:70px}
+dialog{border:0;color:inherit;outline:0}
+#instructions[open]{animation:show .3s}
+@keyframes show{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+dialog::backdrop{background:#10150899;backdrop-filter:blur(9px)}
+#instructions .dismiss{position:absolute;top:14px;right:14px;width:34px;height:34px;z-index:2}
+#instructions,#letter{background:#f7f3e4;color:#364c30;box-shadow:0 8px 25px #14190852}
+#instructions{max-width:min(400px,90vw);padding:28px 34px;border-radius:8px;text-align:center}
+#instructions img{width:48px}
+#instructions h2{margin:10px 0 22px;font-size:24px}
+#instructions p{margin-bottom:14px;line-height:1.65;font-size:17px;text-align:left}
+.keys{font-size:16px;gap:6px;white-space:nowrap;border-top:1px solid #65785140;padding-top:20px}
+kbd{border:1px solid #65785190;border-radius:5px;padding:1px 6px;font:16px "Xiaolai SC"}
+#reader{width:100%;max-width:none;height:100%;max-height:none;background:transparent;padding:0;touch-action:pan-y}
+#reader{overflow:hidden;--veil:1;--note:1}
+#reader::backdrop{background:transparent;backdrop-filter:none}
+#reader::before{content:"";position:absolute;inset:0;pointer-events:none;background:#101608bc;backdrop-filter:blur(16px);opacity:var(--veil)}
+#reader #letter{opacity:var(--note);translate:0 calc((1 - var(--note))*14px)}
+body:not(.ui-hidden) #reader:is(.moving) :is(.actions,.browse){opacity:var(--note);transition:none}
+#reader.moving #print{z-index:1;will-change:transform;pointer-events:none}
+#reader.returning>*{pointer-events:none}
+#reader.returning button{pointer-events:none}
+#reader.between{opacity:0}
+#reader.between :is(.detail,.actions,.browse,button){pointer-events:none}
+#reader .actions{position:absolute;z-index:2;top:var(--gap);right:var(--margin)}
+.detail{width:min(80vw,116vh,1200px);margin:auto;display:flex;align-items:center;gap:3%;position:absolute;top:49%;left:50%;transform:translate(-50%,-50%)}
+#print{width:49%;flex-shrink:0;transform:rotate(-3deg);filter:drop-shadow(0 13px 13px #0006);aspect-ratio:349/419}
+#print canvas,#hand canvas{display:block;width:100%;height:auto}
+#print canvas[aria-label]{position:absolute;width:119%;height:119%;top:-9.5%;left:-9.5%;pointer-events:none}
+#print canvas:not([aria-label]){box-shadow:0 1px #e7e4db,0 2px #a6a195,0 3px #eee9dc}
+#letter{width:48%;padding:3%;rotate:1.5deg;position:relative;border-radius:2px}
+#letter article{min-height:13.8em;max-height:55vh;overflow:auto;font:400 clamp(18px,min(1.72vw,2.68vh),26px)/1.56 GameLetters,"Xiaolai SC",sans-serif;letter-spacing:.018em;user-select:text;font-synthesis:none;-webkit-text-stroke:.012em currentColor;text-rendering:geometricPrecision}
+#letter:has(article:not([hidden])){rotate:0deg}
+#letter article p{line-break:strict;overflow-wrap:anywhere;white-space:pre-line}
+article h2{font-size:1.12em;border-bottom:1px solid #637e5240;padding-bottom:.4em;margin-bottom:.5em}
+.controls{justify-content:space-between;margin-top:14px}
+#number{font-size:23px;text-align:left}
+#translate{border:1px solid #819371;border-radius:20px;padding:3px 14px;font-size:16px}
+.browse{position:absolute;top:50%;left:var(--margin);right:var(--margin);justify-content:space-between;pointer-events:none}
+.browse button{pointer-events:auto}
+@media(max-aspect-ratio:1/1){
+.detail{flex-direction:column;gap:1.7vh;width:90vw;top:49%}
+#print{width:min(65vw,34vh)}
+#letter{width:min(80vw,46vh);padding:2vh;rotate:1deg}
+#letter article{min-height:0;max-height:26vh;font-size:17px}
+#hand{max-width:37vh;margin:auto}
+.browse{top:28%;left:10px;right:10px}
+}
+@media(max-width:700px),(max-height:580px){
+:root{--margin:15px;--gap:16px}
+.brand{gap:7px}.brand img{width:37px;height:37px}
+h1{font-size:22px}small{font-size:12px;letter-spacing:1.8px}
+.actions{gap:7px}.circle{width:38px;height:38px}svg{width:19px;height:19px}
+#selector{padding:0 11px;height:39px;gap:5px;font-size:16px}
+#open{font-size:19px;height:40px}#open svg{width:31px;left:100%}
+nav button{width:34px;height:37px}output{min-width:58px;font-size:21px}
+body.reading #selector span,body.reading #selector .caret{display:none}
+body.reading #selector{width:39px;padding:0}
+#tray{bottom:50px;max-height:calc(100dvh - 84px);overflow:auto}
+#instructions{padding:24px 18px}
+.keys{font-size:14px;gap:4px}
+kbd{padding:1px 4px;font-size:14px}
+}
+@media(max-width:385px){
+#scenes{gap:12px 6px}
+#scenes button{font-size:14px}
+body.reading footer .actions{gap:3px}
+nav button{width:30px}output{min-width:51px;font-size:19px;letter-spacing:1px}
+}
+@media(max-width:460px){#selector .caret,#selector span{display:none}#selector{padding:0;width:39px}}
+@media(max-height:620px) and (min-aspect-ratio:1/1){#letter article{min-height:0;max-height:48vh;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{height:100dvh}
+#playlist{position:absolute;right:0;top:calc(100% + 12px);width:min(312px,100%);max-height:calc(100dvh - var(--gap) - 82px);overflow-y:auto;overscroll-behavior:contain;background:#162017f5;padding:14px;border-radius:18px;border:1px solid #fff7de50;box-shadow:0 8px 32px #10180455;animation:show .23s}
+#musicMenu[aria-expanded=true]{color:#ffe994;border-color:#ffe994}
+#musicMenu.silent:after{content:"";position:absolute;width:25px;height:2px;background:currentColor;rotate:45deg;box-shadow:0 1px #172115}
+#playlist button{width:100%;justify-content:flex-start;font-size:16px;text-align:left;white-space:normal;padding:9px;gap:9px;border-radius:9px}
+#playlist #musicSwitch{justify-content:space-between;margin-bottom:6px}
+#musicSwitch:after{content:"";width:37px;height:21px;border-radius:20px;background:radial-gradient(circle at 11px,#fff9e7 7px,transparent 8px),#657161}
+#musicSwitch[aria-checked=true]:after{background:radial-gradient(circle at 26px,#253420 7px,transparent 8px),#ffe194}
+#tracks{border-top:1px solid #fff3;padding-top:6px}
+#tracks button:before{content:"";width:10px;height:10px;flex:none;border-radius:50%;border:1px solid}
+#tracks button[aria-pressed=true]{color:#ffe194;background:#ffdc7814}
+#tracks button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 2px #303626}
+#tracks button:hover{background:#ffffff15}
+@media(max-width:370px){header .actions{gap:4px}header .circle{width:35px;height:35px}.brand img{width:30px;height:30px}small{letter-spacing:1px}}

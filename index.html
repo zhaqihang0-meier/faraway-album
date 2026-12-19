@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#222b16">
+<title>遥远镇 · BASIL 的相册</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/sunflower.svg">
+</head>
+<body>
+<div class="scenery" aria-hidden="true"><div id="land"></div><div class="haze"></div><div id="dust"></div></div>
+<div id="shadow"></div>
+<main aria-label="BASIL 的遥远镇相册">
+<canvas id="book" aria-label="相册模型，按左右方向键翻页"></canvas>
+<div id="rays"></div>
+</main>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="eyeOff" viewBox="0 0 24 24"><path d="m3 3 18 18M10 5.3q6.5-1.5 12 6.7a20 20 0 0 1-3 3.6M6 6.8A19 19 0 0 0 2 12q6.6 10.2 15 5.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="scene" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.8"/><circle cx="8" cy="9.5" r="1.7"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+<symbol id="closed" viewBox="0 0 24 24"><path d="M19 17V3H7Q4 3 4 6v13q0-2 3-2zM4 19q0 2 3 2h12m-1 0v-4M8 3v14"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 19v.2" stroke-width="2.1"/></symbol>
+</svg>
+<header>
+<div class="brand"><img src="assets/sunflower.svg" alt=""><div><h1>遥远镇</h1><small>FARAWAY TOWN</small></div></div>
+<div class="actions">
+<button class="circle hideUI" title="隐藏界面（H）" aria-label="隐藏界面" aria-keyshortcuts="H"><svg><use href="#eyeOff"/></svg></button>
+<div id="music">
+<button class="circle" id="musicMenu" aria-label="背景音乐与环境音" title="背景音乐与环境音" aria-controls="playlist" aria-expanded="false"><svg><use href="#note"/></svg></button>
+<div id="playlist" hidden>
+<button id="musicSwitch" role="switch" aria-checked="true">背景音乐与环境音</button>
+<div id="tracks"></div>
+</div></div>
+<button class="circle" id="audio" title="关闭翻页音效" aria-label="关闭翻页音效"><svg><use href="#speaker"/></svg></button>
+<button class="circle" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+</div>
+</header>
+<footer>
+<div id="places">
+<button id="selector" class="glass" aria-expanded="false" aria-controls="tray" title="切换背景"><svg><use href="#scene"/></svg><span></span><svg class="caret" viewBox="2 2 20 20" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="tray" hidden><h2>切换背景</h2><div id="scenes"></div></div>
+</div>
+<button id="open">翻开相册<svg viewBox="0 0 55 36"><path d="M3 31 Q41 31 47 5 M37 12 47 4 52 16"/></svg></button>
+<nav hidden aria-label="相册翻页">
+<button id="prev" aria-label="上一页"><svg><use href="#left"/></svg></button>
+<output id="count"></output>
+<button id="next" aria-label="下一页"><svg><use href="#right"/></svg></button>
+</nav>
+<div class="actions">
+<button id="closeBook" class="circle" aria-label="合上相册" title="合上相册" hidden><svg><use href="#closed"/></svg></button>
+<button id="help" class="circle" aria-label="操作说明" title="操作说明"><svg><use href="#question"/></svg></button>
+</div>
+</footer>
+<div id="restoreHint" class="glass" role="status" hidden>轻点背景或按 H 恢复界面</div>
+<dialog id="instructions">
+<button class="dismiss" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<img src="assets/sunflower.svg" alt="">
+<h2>翻阅相册</h2><small>OMORI © OMOCAT · 非官方粉丝作品</small>
+<p>点击封面打开相册。拖动书页，或轻点书页外侧的空白处翻页。</p>
+<p>点击照片或旁边的字迹，放大阅读日记。点击「中文」查看译文。</p>
+<p>点音符选曲或关闭背景音，点扬声器单独开关翻页音效。</p>
+<p>左下角可切换风景和光照。点右上角划线的眼睛隐藏界面，轻点背景即可恢复。</p>
+<div class="keys"><kbd>←</kbd> <kbd>→</kbd> 翻页 <kbd>H</kbd> 显隐 <kbd>Esc</kbd> 返回</div>
+</dialog>
+<dialog id="reader" aria-label="放大查看照片">
+<div class="actions">
+<button class="circle hideUI" title="隐藏界面（H）" aria-label="隐藏界面" aria-keyshortcuts="H"><svg><use href="#eyeOff"/></svg></button>
+<button class="circle dismiss" aria-label="返回相册"><svg><use href="#cross"/></svg></button>
+</div>
+<div class="detail">
+<div id="print"></div>
+<section id="letter">
+<div id="hand"></div><article hidden><h2></h2><p></p></article>
+<div class="controls"><span id="number"></span><button id="translate">中文</button></div>
+</section>
+</div>
+<div class="browse">
+<button class="circle" id="older" aria-label="上一张"><svg><use href="#left"/></svg></button>
+<button class="circle" id="newer" aria-label="下一张"><svg><use href="#right"/></svg></button>
+</div>
+</dialog>
+
+<script src="assets/album.js"></script>
+</body></html>
