@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#222b16">
-<title>遥远镇 · BASIL 的相册</title>
-<link rel="stylesheet" href="style.css?v=mobile-read-1">
+<title>BASIL'S MEMORIES</title>
+<link rel="stylesheet" href="style.css?v=52dfea8">
 <link rel="icon" href="assets/sunflower.svg">
 </head>
 <body>
 <div class="scenery" aria-hidden="true"><div id="land"></div><div class="haze"></div><div id="dust"></div></div>
-<main aria-label="BASIL 的遥远镇相册">
+<main aria-label="BASIL'S MEMORIES">
 <canvas id="book" aria-label="相册模型，按左右方向键翻页"></canvas>
 <div id="rays"></div>
 </main>
@@ -31,7 +31,11 @@
 <symbol id="question" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 19v.2" stroke-width="2.1"/></symbol>
 </svg>
 <header>
-<div class="brand"><img src="assets/sunflower.svg" alt=""><div><h1>遥远镇</h1><small>FARAWAY TOWN</small></div></div>
+<div class="identity">
+<button id="timeline" class="glass" aria-haspopup="dialog" aria-controls="chapters" disabled>
+<svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.4 10a9 9 0 1 1 .6 6M12 7v5l3 2"/></svg>
+<span>时间线</span><b></b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
 <div class="actions">
 <button class="circle hideUI" title="隐藏界面（H）" aria-label="隐藏界面" aria-keyshortcuts="H"><svg><use href="#eyeOff"/></svg></button>
 <div id="music">
@@ -49,13 +53,8 @@
 <button id="selector" class="glass" aria-expanded="false" aria-controls="tray" title="切换背景"><svg><use href="#scene"/></svg><span></span><svg class="caret" viewBox="2 2 20 20" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <div id="tray" hidden><h2>切换背景</h2><div id="scenes"></div></div>
 </div>
-<button id="open">翻开相册<svg viewBox="0 0 55 36"><path d="M3 31 Q41 31 47 5 M37 12 47 4 52 16"/></svg></button>
 <button id="readingMode" class="glass" hidden aria-pressed="false" aria-label="单页阅读"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/></svg><span>单页阅读</span></button>
-<nav hidden aria-label="相册翻页">
-<button id="prev" aria-label="上一页"><svg><use href="#left"/></svg></button>
-<output id="count"></output>
-<button id="next" aria-label="下一页"><svg><use href="#right"/></svg></button>
-</nav>
+<output hidden id="count" aria-live="polite"></output>
 <div id="inspectTools" class="glass" hidden>
 <div id="inspectHint"><span>拖动旋转 · 滚轮缩放 · 右键平移</span><span>单指旋转 · 双指缩放和平移</span></div>
 <button id="smaller" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -70,17 +69,33 @@
 </div>
 </footer>
 <div id="restoreHint" class="glass" role="status" hidden>轻点背景或按 H 恢复界面</div>
+<dialog id="chapters" aria-labelledby="chapterTitle">
+<button class="dismiss" aria-label="关闭时间线"><svg><use href="#cross"/></svg></button>
+<h2 id="chapterTitle">想回到哪一天？</h2>
+<p>内含剧透 · 书页会停在这里。</p>
+<div id="moments"></div>
+<p id="chapterHint" role="status"></p>
+</dialog>
 <dialog id="instructions">
 <button class="dismiss" aria-label="关闭"><svg><use href="#cross"/></svg></button>
-<img src="assets/sunflower.svg" alt="">
-<h2>翻阅相册</h2><small>OMORI © OMOCAT · 非官方粉丝作品</small>
-<p class="portraitHelp">竖屏时可点「单页阅读」放大书页。左右滑动翻阅，点「双页总览」看整本相册。</p>
-<p>点击封面打开相册。拖动书页，或轻点书页外侧的空白处翻页。</p>
-<p>点击照片或旁边的字迹，放大阅读日记。点击「中文」查看译文。放大后按 I 鉴赏照片，按 F 翻面，按 Esc 返回日记。</p>
-<p>点右下角的立方体进入鉴赏模式，锁定当前页。拖动旋转，滚轮缩放，右键拖动平移。手机用双指缩放和平移。按 R 重置视角。</p>
-<p>点音符选曲或关闭背景音，点扬声器单独开关翻页音效。</p>
-<p>左下角可切换风景和光照。点右上角划线的眼睛隐藏界面，轻点背景即可恢复。</p>
-<div class="keys"><kbd>←</kbd> <kbd>→</kbd> 翻页 <kbd>H</kbd> 显隐 <kbd>Esc</kbd> 返回</div>
+<div class="bloom" aria-hidden="true"><img src="assets/sunflower.svg" alt=""><img src="assets/sunflower.svg" alt=""></div>
+<h2>BASIL'S MEMORIES</h2>
+<p>一本珍藏的相册。</p>
+<div class="guideKeys">
+<p>「鼠标左键」点击封面，打开相册。</p>
+<p>「← / →」向前或向后翻页。</p>
+<p>「鼠标左键」点击照片，查看日记。</p>
+<p>「I 键」进入鉴赏模式。</p>
+</div>
+<div class="guideTouch">
+<p>「轻点封面」打开相册。</p>
+<p>「左右滑动」翻页。</p>
+<p>「轻点照片」查看日记。</p>
+<p>「鉴赏」查看细节。</p>
+</div>
+<p>点左上角的时钟，回到那一天。</p>
+<p class="portraitHelp">「单页阅读」放大书页。</p>
+<div class="keys"><kbd>H</kbd> 显隐 <kbd>Esc</kbd> 返回</div>
 </dialog>
 <dialog id="reader" aria-label="放大查看照片">
 <div id="photo-stage" aria-label="拖动旋转照片，滚轮缩放，按 F 翻面"></div>
@@ -109,6 +124,5 @@
 <button class="circle" id="newer" aria-label="下一张"><svg><use href="#right"/></svg></button>
 </div>
 </dialog>
-
-<script src="assets/album.js?v=pen-d50e583"></script>
+<script src="assets/album.js?v=6d73f0e"></script>
 </body></html>
